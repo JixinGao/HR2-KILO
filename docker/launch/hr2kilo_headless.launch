@@ -1,0 +1,17 @@
+<launch>
+  <!-- Headless copy of launch/mapping_mid360.launch (no rviz, no RealTimePlot), runtime log on -->
+  <arg name="high_rate" default="false" />
+  <node pkg="hr2kilo" type="hr2kilo_mapping" name="laserMapping" output="screen" required="true">
+    <rosparam command="load" file="$(find hr2kilo)/config/mid360.yaml" />
+    <param name="check_satu" type="bool" value="1"/>
+    <param name="init_map_size" type="int" value="10"/>
+    <param name="point_filter_num" type="int" value="1"/>
+    <param name="space_down_sample" type="bool" value="1" />
+    <param name="filter_size_surf" type="double" value="0.3" />
+    <param name="filter_size_map" type="double" value="0.3" />
+    <param name="ivox_nearby_type" type="int" value="6" />
+    <param name="runtime_pos_log_enable" type="bool" value="1" />
+    <param name="odometry/publish_odometry_without_downsample" type="bool" value="$(arg high_rate)" />
+    <param name="publish/scan_publish_en" type="bool" value="false" />
+  </node>
+</launch>
